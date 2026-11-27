@@ -1,0 +1,119 @@
+base:
+  data:
+    name: bmad
+    root: ../Histopathology_AD/camelyon16_256
+  model:
+    backbone: dinov2_small_reg
+    image_size: 224
+    target_layers: [9, 10, 11, 12]
+    attention: qkv
+    reconstruction: layerwise
+    film_placement: both
+    film_trainable: false
+  training:
+    seed: 1
+    epochs: 100
+    batch_size: 32
+    accumulation_steps: 1
+    precision: fp32
+    optimizer: stable_adamw
+  scoring:
+    top_fraction: 0.01
+    calibration_percentile: 95
+
+experiments:
+  pilot:
+    training:
+      epochs: 1
+      batch_size: 8
+      accumulation_steps: 4
+      precision: fp16
+      optimizer: adamw
+      learning_rate: 0.0002
+      min_learning_rate: 0.0002
+      warmup_steps: 0
+  e1_baseline:
+    model: &e1_baseline_model
+      target_layers: [3, 4, 5, 6, 7, 8, 9, 10]
+      attention: linear
+      reconstruction: grouped
+      bottleneck_dropout: 0.2
+      film_placement: none
+  e2_dinomaly_4_layers:
+    model: &e2_dinomaly_4_layers_model
+      target_layers: [5, 6, 7, 8]
+      attention: linear
+      reconstruction: grouped
+      bottleneck_dropout: 0.2
+      film_placement: none
+  e2_no_regularizers:
+    model: &e2_no_regularizers_model
+      target_layers: [3, 4, 5, 6, 7, 8, 9, 10]
+      film_placement: none
+  e2_deep_no_film:
+    model: &e2_deep_no_film_model
+      film_placement: none
+  e2_film_bottleneck:
+    model: &e2_film_bottleneck_model
+      film_placement: bottleneck
+  ecr4ad: {}
+  e2_conch_baseline:
+    model:
+      <<: *e1_baseline_model
+      backbone: conch_v1
+  e2_conch_dinomaly_4_layers:
+    model:
+      <<: *e2_dinomaly_4_layers_model
+      backbone: conch_v1
+  e2_conch_no_regularizers:
+    model:
+      <<: *e2_no_regularizers_model
+      backbone: conch_v1
+  e2_conch_deep_no_film:
+    model:
+      <<: *e2_deep_no_film_model
+      backbone: conch_v1
+  e2_conch_film_bottleneck:
+    model:
+      <<: *e2_film_bottleneck_model
+      backbone: conch_v1
+  e3_frozen_decoder:
+    model:
+      backbone: conch_v1
+      film_placement: decoder
+  e3_trainable_bottleneck:
+    model:
+      backbone: conch_v1
+      film_placement: bottleneck
+      film_trainable: true
+  e3_trainable_decoder:
+    model:
+      backbone: conch_v1
+      film_placement: decoder
+      film_trainable: true
+  e3_trainable_both:
+    model:
+      backbone: conch_v1
+      film_trainable: true
+  e4_dropout:
+    model:
+      backbone: conch_v1
+      bottleneck_dropout: 0.2
+  e4_jitter:
+    model:
+      backbone: conch_v1
+      feature_jitter_scale: 20.0
+  e4_linear:
+    model:
+      backbone: conch_v1
+      attention: linear
+  e5_early:
+    model:
+      target_layers: [1, 2, 3, 4]
+  e5_strided:
+    model:
+      target_layers: [3, 6, 9, 12]
+  e6_conch:
+    model:
+      backbone: conch_v1
+
