@@ -1,0 +1,5 @@
+model,auroc_pct,ap_pct,f1_max_pct,tpr_pct,fpr_pct,trainable_parameters_m,total_parameters_m,gflops_per_image,gmac_equivalents_per_image,inference_images_per_second,threshold,checkpoint_epoch
+DINOv2_Small_Full_ECR4AD,82.37,76.49,77.32,23.39,4.71,8.28,38.77,17.20,8.60,179.44,0.03,19
+DINOv2_Small_Bottleneck_dropout_0_2,82.55,76.64,77.44,22.69,4.55,8.28,38.77,17.20,8.60,181.80,0.06,18
+DINOv2_Small_Feature_jittering,83.98,78.53,78.37,25.49,4.26,8.28,38.77,17.20,8.60,162.21,0.09,19
+DINOv2_Small_Linear_attention,82.40,76.53,77.45,23.21,4.57,8.28,38.77,17.40,8.70,155.80,0.03,19

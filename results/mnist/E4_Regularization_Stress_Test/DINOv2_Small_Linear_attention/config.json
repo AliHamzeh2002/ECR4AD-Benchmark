@@ -1,0 +1,51 @@
+{
+  "experiment": "e4_linear",
+  "config": {
+    "data": {
+      "name": "mnist",
+      "root": "/kaggle/temp/mnist",
+      "download_if_missing": true,
+      "workers": 1
+    },
+    "model": {
+      "backbone": "dinov2_small_reg",
+      "weights": null,
+      "image_size": 224,
+      "target_layers": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "reconstruction": "layerwise",
+      "attention": "linear",
+      "heads": 1,
+      "bottleneck_dropout": 0.0,
+      "feature_jitter_scale": 0.0,
+      "film_placement": "both",
+      "film_trainable": false
+    },
+    "training": {
+      "seed": 1,
+      "epochs": 20,
+      "batch_size": 32,
+      "accumulation_steps": 1,
+      "learning_rate": 0.002,
+      "min_learning_rate": 2e-05,
+      "weight_decay": 0.0001,
+      "warmup_steps": 100,
+      "grad_clip": 0.1,
+      "hard_mining_steps": 1000,
+      "max_easy_fraction": 0.9,
+      "easy_gradient_scale": 0.1,
+      "precision": "fp32",
+      "optimizer": "stable_adamw",
+      "max_train_batches": null
+    },
+    "scoring": {
+      "top_fraction": 0.01,
+      "calibration_percentile": 95,
+      "smoothing_sigma": 4.0
+    }
+  }
+}

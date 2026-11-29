@@ -1,0 +1,222 @@
+e2_no_regularizers on cuda:0 | 27500 training normals | 1500 normal / 1500 abnormal validation | 1596 calibration normals | fp32
+Epoch 1/20
+  Batch 100/860 | loss 0.1676
+  Batch 200/860 | loss 0.1061
+  Batch 300/860 | loss 0.0804
+  Batch 400/860 | loss 0.0659
+  Batch 500/860 | loss 0.0567
+  Batch 600/860 | loss 0.0501
+  Batch 700/860 | loss 0.0452
+  Batch 800/860 | loss 0.0414
+  Batch 860/860 | loss 0.0395
+  Validation AUROC 0.7489 | training 494.1s
+Epoch 2/20
+  Batch 100/860 | loss 0.0133
+  Batch 200/860 | loss 0.0130
+  Batch 300/860 | loss 0.0128
+  Batch 400/860 | loss 0.0126
+  Batch 500/860 | loss 0.0125
+  Batch 600/860 | loss 0.0125
+  Batch 700/860 | loss 0.0124
+  Batch 800/860 | loss 0.0123
+  Batch 860/860 | loss 0.0123
+  Validation AUROC 0.7541 | training 486.8s
+Epoch 3/20
+  Batch 100/860 | loss 0.0117
+  Batch 200/860 | loss 0.0116
+  Batch 300/860 | loss 0.0115
+  Batch 400/860 | loss 0.0114
+  Batch 500/860 | loss 0.0114
+  Batch 600/860 | loss 0.0113
+  Batch 700/860 | loss 0.0113
+  Batch 800/860 | loss 0.0112
+  Batch 860/860 | loss 0.0112
+  Validation AUROC 0.7582 | training 488.1s
+Epoch 4/20
+  Batch 100/860 | loss 0.0107
+  Batch 200/860 | loss 0.0106
+  Batch 300/860 | loss 0.0106
+  Batch 400/860 | loss 0.0105
+  Batch 500/860 | loss 0.0105
+  Batch 600/860 | loss 0.0104
+  Batch 700/860 | loss 0.0131
+  Batch 800/860 | loss 0.0131
+  Batch 860/860 | loss 0.0130
+  Validation AUROC 0.7624 | training 487.8s
+Epoch 5/20
+  Batch 100/860 | loss 0.0109
+  Batch 200/860 | loss 0.0107
+  Batch 300/860 | loss 0.0105
+  Batch 400/860 | loss 0.0104
+  Batch 500/860 | loss 0.0104
+  Batch 600/860 | loss 0.0103
+  Batch 700/860 | loss 0.0102
+  Batch 800/860 | loss 0.0102
+  Batch 860/860 | loss 0.0101
+  Validation AUROC 0.7614 | training 487.6s
+Epoch 6/20
+  Batch 100/860 | loss 0.0096
+  Batch 200/860 | loss 0.0096
+  Batch 300/860 | loss 0.0095
+  Batch 400/860 | loss 0.0095
+  Batch 500/860 | loss 0.0095
+  Batch 600/860 | loss 0.0094
+  Batch 700/860 | loss 0.0094
+  Batch 800/860 | loss 0.0094
+  Batch 860/860 | loss 0.0094
+  Validation AUROC 0.7715 | training 488.7s
+Epoch 7/20
+  Batch 100/860 | loss 0.0091
+  Batch 200/860 | loss 0.0091
+  Batch 300/860 | loss 0.0091
+  Batch 400/860 | loss 0.0090
+  Batch 500/860 | loss 0.0090
+  Batch 600/860 | loss 0.0090
+  Batch 700/860 | loss 0.0090
+  Batch 800/860 | loss 0.0090
+  Batch 860/860 | loss 0.0090
+  Validation AUROC 0.7673 | training 488.5s
+Epoch 8/20
+  Batch 100/860 | loss 0.0087
+  Batch 200/860 | loss 0.0087
+  Batch 300/860 | loss 0.0087
+  Batch 400/860 | loss 0.0087
+  Batch 500/860 | loss 0.0087
+  Batch 600/860 | loss 0.0086
+  Batch 700/860 | loss 0.0086
+  Batch 800/860 | loss 0.0086
+  Batch 860/860 | loss 0.0086
+  Validation AUROC 0.7677 | training 487.8s
+Epoch 9/20
+  Batch 100/860 | loss 0.0085
+  Batch 200/860 | loss 0.0085
+  Batch 300/860 | loss 0.0084
+  Batch 400/860 | loss 0.0084
+  Batch 500/860 | loss 0.0084
+  Batch 600/860 | loss 0.0083
+  Batch 700/860 | loss 0.0083
+  Batch 800/860 | loss 0.0083
+  Batch 860/860 | loss 0.0083
+  Validation AUROC 0.7666 | training 487.9s
+Epoch 10/20
+  Batch 100/860 | loss 0.0082
+  Batch 200/860 | loss 0.0082
+  Batch 300/860 | loss 0.0081
+  Batch 400/860 | loss 0.0081
+  Batch 500/860 | loss 0.0081
+  Batch 600/860 | loss 0.0081
+  Batch 700/860 | loss 0.0081
+  Batch 800/860 | loss 0.0080
+  Batch 860/860 | loss 0.0080
+  Validation AUROC 0.7680 | training 487.5s
+Epoch 11/20
+  Batch 100/860 | loss 0.0079
+  Batch 200/860 | loss 0.0079
+  Batch 300/860 | loss 0.0079
+  Batch 400/860 | loss 0.0078
+  Batch 500/860 | loss 0.0078
+  Batch 600/860 | loss 0.0078
+  Batch 700/860 | loss 0.0078
+  Batch 800/860 | loss 0.0078
+  Batch 860/860 | loss 0.0078
+  Validation AUROC 0.7696 | training 488.7s
+Epoch 12/20
+  Batch 100/860 | loss 0.0076
+  Batch 200/860 | loss 0.0076
+  Batch 300/860 | loss 0.0076
+  Batch 400/860 | loss 0.0076
+  Batch 500/860 | loss 0.0076
+  Batch 600/860 | loss 0.0076
+  Batch 700/860 | loss 0.0076
+  Batch 800/860 | loss 0.0076
+  Batch 860/860 | loss 0.0076
+  Validation AUROC 0.7721 | training 488.1s
+Epoch 13/20
+  Batch 100/860 | loss 0.0075
+  Batch 200/860 | loss 0.0075
+  Batch 300/860 | loss 0.0075
+  Batch 400/860 | loss 0.0075
+  Batch 500/860 | loss 0.0075
+  Batch 600/860 | loss 0.0074
+  Batch 700/860 | loss 0.0074
+  Batch 800/860 | loss 0.0074
+  Batch 860/860 | loss 0.0074
+  Validation AUROC 0.7705 | training 487.4s
+Epoch 14/20
+  Batch 100/860 | loss 0.0073
+  Batch 200/860 | loss 0.0073
+  Batch 300/860 | loss 0.0073
+  Batch 400/860 | loss 0.0073
+  Batch 500/860 | loss 0.0073
+  Batch 600/860 | loss 0.0072
+  Batch 700/860 | loss 0.0072
+  Batch 800/860 | loss 0.0072
+  Batch 860/860 | loss 0.0072
+  Validation AUROC 0.7714 | training 505.6s
+Epoch 15/20
+  Batch 100/860 | loss 0.0071
+  Batch 200/860 | loss 0.0071
+  Batch 300/860 | loss 0.0071
+  Batch 400/860 | loss 0.0071
+  Batch 500/860 | loss 0.0071
+  Batch 600/860 | loss 0.0071
+  Batch 700/860 | loss 0.0071
+  Batch 800/860 | loss 0.0071
+  Batch 860/860 | loss 0.0071
+  Validation AUROC 0.7718 | training 506.8s
+Epoch 16/20
+  Batch 100/860 | loss 0.0070
+  Batch 200/860 | loss 0.0070
+  Batch 300/860 | loss 0.0070
+  Batch 400/860 | loss 0.0070
+  Batch 500/860 | loss 0.0070
+  Batch 600/860 | loss 0.0070
+  Batch 700/860 | loss 0.0070
+  Batch 800/860 | loss 0.0070
+  Batch 860/860 | loss 0.0070
+  Validation AUROC 0.7725 | training 507.7s
+Epoch 17/20
+  Batch 100/860 | loss 0.0069
+  Batch 200/860 | loss 0.0069
+  Batch 300/860 | loss 0.0069
+  Batch 400/860 | loss 0.0069
+  Batch 500/860 | loss 0.0069
+  Batch 600/860 | loss 0.0069
+  Batch 700/860 | loss 0.0069
+  Batch 800/860 | loss 0.0069
+  Batch 860/860 | loss 0.0069
+  Validation AUROC 0.7730 | training 506.4s
+Epoch 18/20
+  Batch 100/860 | loss 0.0068
+  Batch 200/860 | loss 0.0068
+  Batch 300/860 | loss 0.0068
+  Batch 400/860 | loss 0.0068
+  Batch 500/860 | loss 0.0068
+  Batch 600/860 | loss 0.0068
+  Batch 700/860 | loss 0.0068
+  Batch 800/860 | loss 0.0068
+  Batch 860/860 | loss 0.0068
+  Validation AUROC 0.7733 | training 506.3s
+Epoch 19/20
+  Batch 100/860 | loss 0.0068
+  Batch 200/860 | loss 0.0068
+  Batch 300/860 | loss 0.0068
+  Batch 400/860 | loss 0.0068
+  Batch 500/860 | loss 0.0067
+  Batch 600/860 | loss 0.0067
+  Batch 700/860 | loss 0.0067
+  Batch 800/860 | loss 0.0067
+  Batch 860/860 | loss 0.0067
+  Validation AUROC 0.7735 | training 506.9s
+Epoch 20/20
+  Batch 100/860 | loss 0.0068
+  Batch 200/860 | loss 0.0067
+  Batch 300/860 | loss 0.0067
+  Batch 400/860 | loss 0.0067
+  Batch 500/860 | loss 0.0067
+  Batch 600/860 | loss 0.0067
+  Batch 700/860 | loss 0.0067
+  Batch 800/860 | loss 0.0067
+  Batch 860/860 | loss 0.0067
+  Validation AUROC 0.7738 | training 508.0s
+Best epoch 20 | validation AUROC 0.7738 | threshold 0.031570

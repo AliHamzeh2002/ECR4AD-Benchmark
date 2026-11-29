@@ -1,0 +1,202 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.08326682752804322,
+    "training_images": 27500
+  },
+  {
+    "epoch": 2,
+    "loss": 0.0680044000343843,
+    "training_images": 27500
+  },
+  {
+    "epoch": 3,
+    "loss": 0.06358761136694388,
+    "training_images": 27500
+  },
+  {
+    "epoch": 4,
+    "loss": 0.061960023962909526,
+    "training_images": 27500
+  },
+  {
+    "epoch": 5,
+    "loss": 0.06033395465178923,
+    "training_images": 27500
+  },
+  {
+    "epoch": 6,
+    "loss": 0.05810723776817322,
+    "training_images": 27500
+  },
+  {
+    "epoch": 7,
+    "loss": 0.053635074092041365,
+    "training_images": 27500
+  },
+  {
+    "epoch": 8,
+    "loss": 0.04937420705394312,
+    "training_images": 27500
+  },
+  {
+    "epoch": 9,
+    "loss": 0.04586751909797842,
+    "training_images": 27500
+  },
+  {
+    "epoch": 10,
+    "loss": 0.043197710847312755,
+    "training_images": 27500
+  },
+  {
+    "epoch": 11,
+    "loss": 0.040901160139387306,
+    "training_images": 27500
+  },
+  {
+    "epoch": 12,
+    "loss": 0.038474250940843065,
+    "training_images": 27500
+  },
+  {
+    "epoch": 13,
+    "loss": 0.03698886214115403,
+    "training_images": 27500
+  },
+  {
+    "epoch": 14,
+    "loss": 0.035437956457246435,
+    "training_images": 27500
+  },
+  {
+    "epoch": 15,
+    "loss": 0.034231834989244286,
+    "training_images": 27500
+  },
+  {
+    "epoch": 16,
+    "loss": 0.03305247373364188,
+    "training_images": 27500
+  },
+  {
+    "epoch": 17,
+    "loss": 0.0323820163174109,
+    "training_images": 27500
+  },
+  {
+    "epoch": 18,
+    "loss": 0.031189026641574774,
+    "training_images": 27500
+  },
+  {
+    "epoch": 19,
+    "loss": 0.030663825022632426,
+    "training_images": 27500
+  },
+  {
+    "epoch": 20,
+    "loss": 0.02995029022531076,
+    "training_images": 27500
+  },
+  {
+    "epoch": 21,
+    "loss": 0.029529250543225895,
+    "training_images": 27500
+  },
+  {
+    "epoch": 22,
+    "loss": 0.02882725333246318,
+    "training_images": 27500
+  },
+  {
+    "epoch": 23,
+    "loss": 0.028490455733646045,
+    "training_images": 27500
+  },
+  {
+    "epoch": 24,
+    "loss": 0.02792752021307295,
+    "training_images": 27500
+  },
+  {
+    "epoch": 25,
+    "loss": 0.027619915170832114,
+    "training_images": 27500
+  },
+  {
+    "epoch": 26,
+    "loss": 0.026972318242896687,
+    "training_images": 27500
+  },
+  {
+    "epoch": 27,
+    "loss": 0.026901603089408442,
+    "training_images": 27500
+  },
+  {
+    "epoch": 28,
+    "loss": 0.026314320746606047,
+    "training_images": 27500
+  },
+  {
+    "epoch": 29,
+    "loss": 0.02620899427749894,
+    "training_images": 27500
+  },
+  {
+    "epoch": 30,
+    "loss": 0.025892477106506176,
+    "training_images": 27500
+  },
+  {
+    "epoch": 31,
+    "loss": 0.025630803246931597,
+    "training_images": 27500
+  },
+  {
+    "epoch": 32,
+    "loss": 0.025388411563093013,
+    "training_images": 27500
+  },
+  {
+    "epoch": 33,
+    "loss": 0.02520285399447788,
+    "training_images": 27500
+  },
+  {
+    "epoch": 34,
+    "loss": 0.024763259756836024,
+    "training_images": 27500
+  },
+  {
+    "epoch": 35,
+    "loss": 0.024696741559017788,
+    "training_images": 27500
+  },
+  {
+    "epoch": 36,
+    "loss": 0.024582472893324766,
+    "training_images": 27500
+  },
+  {
+    "epoch": 37,
+    "loss": 0.024419804945317182,
+    "training_images": 27500
+  },
+  {
+    "epoch": 38,
+    "loss": 0.024373139763420277,
+    "training_images": 27500
+  },
+  {
+    "epoch": 39,
+    "loss": 0.02399126824628223,
+    "training_images": 27500
+  },
+  {
+    "epoch": 40,
+    "loss": 0.02422312817248431,
+    "training_images": 27500
+  }
+]

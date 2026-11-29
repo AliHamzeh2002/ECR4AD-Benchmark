@@ -1,0 +1,15 @@
+{
+  "data_root": "E:\\ECR4AD\\mnist",
+  "run_dir": "E:\\ECR4AD\\ecr4ad-benchmark\\runs\\mnist_mae_pretraining",
+  "device": "cuda",
+  "download": true,
+  "epochs": 40,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "mask_ratio": 0.75,
+  "precision": "fp32",
+  "seed": 1,
+  "workers": 1,
+  "max_train_batches": null,
+  "training_fingerprint": "a476a2b3d5b2725158ad36785b00cc059fe56de4713d1e3f9ebd2a64968e2eb8"
+}
