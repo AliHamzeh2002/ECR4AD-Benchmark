@@ -9,6 +9,7 @@ from torch import nn
 
 from .config import Config
 from .data import dataset_source, describe, make_loader
+from .mnist import mnist_training_fingerprint
 from .model import ReconstructionModel, reconstruction_loss
 from .optimization import StableAdamW, configure_reference_math, initialize_reconstruction
 from .runtime import load_checkpoint, read_json, save_checkpoint, save_json, seed_all
@@ -95,6 +96,9 @@ def train(config, experiment, run_dir, device, resume=False):
     model = ReconstructionModel(config.model, pretrained=not resume)
     if resume:
         model.encoder.load_state_dict(load_checkpoint(run_dir / "encoder.pt"), strict=True)
+    elif config.model.backbone == "mnist_mae":
+        if config.data.name != "mnist" or model.encoder.training_fingerprint != mnist_training_fingerprint(root):
+            raise ValueError("The MAE checkpoint must be pretrained on the same normal MNIST training split.")
     model.to(device)
     if reference_optimization and not resume:
         initialize_reconstruction(model.head)
@@ -103,6 +107,8 @@ def train(config, experiment, run_dir, device, resume=False):
     validation_set = source.dataset(root, "validation", transform)
     if set(training_set.labels) != {0} or set(validation_set.labels) != {0, 1}:
         raise ValueError("Expected normal-only training and mixed validation splits.")
+    if set(training_set.ids).intersection(validation_set.ids):
+        raise ValueError("Training and validation samples must be disjoint.")
     split_records = {"train": describe(training_set), "validation": describe(validation_set)}
     calibration_set = None
     if source.calibration_split is not None:
@@ -147,12 +153,11 @@ def train(config, experiment, run_dir, device, resume=False):
             scaler.load_state_dict(last["scaler"])
         start_epoch, steps, history, best_auc = last["epoch"] + 1, last["steps"], last["history"], last["best_auc"]
 
-    print(
-        f"{experiment} on {device} | {len(training_set)} training normals | "
-        f"{validation_set.labels.count(0)} normal / {validation_set.labels.count(1)} abnormal validation | "
-        f"{'fp16' if fp16 else 'fp32'}",
-        flush=True,
-    )
+    split_info = (f"{len(training_set)} training normals | "
+                  f"{validation_set.labels.count(0)} normal / {validation_set.labels.count(1)} abnormal validation")
+    if calibration_set is not None:
+        split_info += f" | {len(calibration_set)} calibration normals"
+    print(f"{experiment} on {device} | {split_info} | {'fp16' if fp16 else 'fp32'}", flush=True)
     for epoch in range(start_epoch, train_settings.epochs + 1):
         epoch_seed = train_settings.seed + epoch - 1
         seed_all(epoch_seed)
@@ -173,6 +178,8 @@ def train(config, experiment, run_dir, device, resume=False):
                 "epoch": epoch, "head": model.head.state_dict(), "threshold": threshold, "validation": metrics,
             })
             np.save(run_dir / "best_validation_scores.npy", scores.values)
+            if calibration_loader is not None:
+                np.save(run_dir / "best_calibration_scores.npy", calibration_scores.values)
         save_checkpoint(run_dir / "last.pt", {
             "epoch": epoch, "steps": steps, "head": model.head.state_dict(), "optimizer": optimizer.state_dict(),
             "scaler": scaler.state_dict(), "history": history, "best_auc": best_auc,

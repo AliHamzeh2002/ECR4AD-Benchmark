@@ -1,0 +1,91 @@
+base:
+  data:
+    name: mnist
+    root: ../mnist
+    download_if_missing: true
+  model:
+    backbone: dinov2_small_reg
+    image_size: 224
+    target_layers: [9, 10, 11, 12]
+    attention: qkv
+    reconstruction: layerwise
+    film_placement: both
+    film_trainable: false
+  training:
+    seed: 1
+    epochs: 20
+    batch_size: 32
+    accumulation_steps: 1
+    precision: fp32
+    optimizer: stable_adamw
+  scoring:
+    top_fraction: 0.01
+    calibration_percentile: 95
+
+experiments:
+  pilot:
+    training:
+      epochs: 1
+      max_train_batches: 8
+  e1_baseline:
+    model:
+      target_layers: [3, 4, 5, 6, 7, 8, 9, 10]
+      attention: linear
+      reconstruction: grouped
+      bottleneck_dropout: 0.2
+      film_placement: none
+  e2_dinomaly_4_layers:
+    model:
+      target_layers: [5, 6, 7, 8]
+      attention: linear
+      reconstruction: grouped
+      bottleneck_dropout: 0.2
+      film_placement: none
+  e2_no_regularizers:
+    model:
+      target_layers: [3, 4, 5, 6, 7, 8, 9, 10]
+      film_placement: none
+  e2_deep_no_film:
+    model:
+      film_placement: none
+  e2_film_bottleneck:
+    model:
+      film_placement: bottleneck
+  ecr4ad: {}
+  e3_frozen_decoder:
+    model:
+      film_placement: decoder
+  e3_trainable_bottleneck:
+    model:
+      film_placement: bottleneck
+      film_trainable: true
+  e3_trainable_decoder:
+    model:
+      film_placement: decoder
+      film_trainable: true
+  e3_trainable_both:
+    model:
+      film_trainable: true
+  e4_dropout:
+    model:
+      bottleneck_dropout: 0.2
+  e4_jitter:
+    model:
+      feature_jitter_scale: 20.0
+  e4_linear:
+    model:
+      attention: linear
+  e5_early:
+    model:
+      target_layers: [1, 2, 3, 4]
+  e5_strided:
+    model:
+      target_layers: [3, 6, 9, 12]
+  e6_clip:
+    model:
+      backbone: clip_vit_b16
+  e6_mae:
+    model:
+      backbone: mnist_mae
+      image_size: 28
+      target_layers: [5, 6, 7, 8]

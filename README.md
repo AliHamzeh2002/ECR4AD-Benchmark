@@ -1,6 +1,6 @@
 # ECR4AD benchmark
 
-Train on normal images, select checkpoints by mixed-validation AUROC, and calibrate the operating threshold on validation normals. BMAD is the implemented dataset. The training, model, scoring, and plotting modules are shared components for a future MNIST adapter.
+Train on normal images, select checkpoints by mixed-validation AUROC, and calibrate the operating threshold on held-out normals. BMAD and MNIST share the training, model, scoring, and plotting modules.
 
 ## Run locally
 
@@ -77,9 +77,34 @@ The benchmark supplies the configured 224×224 input size to the official CONCH 
 4. For any CONCH configuration, attach a Kaggle Secret named `HF_TOKEN` with CONCH access or attach your authorized CONCH v1 weight file and set `CONCH_WEIGHTS`. To use an offline DINOv2 checkpoint, attach its weight file and set `DINO_WEIGHTS`.
 5. Checkpoints, per-image scores, plots, step status, logs, and `metrics_summary.csv` are written under `/kaggle/working/runs`. Attach a prior output as an input and point `PRIOR_RUNS` to its `runs` folder to resume or run evaluation and plots. Set `ACTION` and `SPLIT` in the runner.
 
-## Add a second dataset
+## MNIST experiments
 
-Register an adapter in `ecr4ad/data.py`. A dataset exposes stable sample IDs, binary labels, optional diagnostic groups, and `(tensor, label, index)` items. The split names used by the engine are `train`, `validation`, and `test`. Set the dataset adapter's calibration split name to evaluate a separate normal-only holdout, as required for MNIST. The current BMAD calibration uses the normal members of mixed validation.
+The MNIST split uses 27,500 normal training digits (0–4), a balanced validation set of 300 images per digit (1,500 normal and 1,500 abnormal), and a separate set of 1,596 normal calibration digits. These splits are derived deterministically from the official training data. The calibration count is the chosen deviation from the task's 3,000-normal specification. A run selects its checkpoint by balanced validation AUROC and computes the 95th-percentile threshold exclusively from the calibration scores of that checkpoint. The official test set has 5,139 normals and 4,861 abnormalities. Reserve it for final evaluation.
+
+| Experiment | Configs |
+| --- | --- |
+| E1 | `e1_baseline` |
+| E2 | `e1_baseline`, `e2_dinomaly_4_layers`, `e2_no_regularizers`, `e2_deep_no_film`, `e2_film_bottleneck`, `ecr4ad` |
+| E3 | `e2_film_bottleneck`, `e3_frozen_decoder`, `ecr4ad`, `e3_trainable_bottleneck`, `e3_trainable_decoder`, `e3_trainable_both` |
+| E4 | `ecr4ad`, `e4_dropout`, `e4_jitter`, `e4_linear` |
+| E5 | `e5_early`, `e5_strided`, `ecr4ad` |
+| E6 | `ecr4ad`, `e6_clip`, `e6_mae` |
+
+Run shared controls once. E1–E5 and the E6 control use DINOv2-S with Registers. E6 adds CLIP ViT-B/16 with its projected image embedding and a compact MAE-pretrained encoder. DINOv2 and CLIP use RGB at 224×224 and their respective normalization. The compact encoder uses native grayscale 28×28 digits, 4×4 patches, eight blocks, width 192, and layers 5–8 for reconstruction. Its MAE pretraining uses only the 27,500 normal training digits. The detector loads the resulting encoder checkpoint and freezes the encoder.
+
+~~~text
+python train.py --config configs/mnist.yaml --experiment pilot --run-dir runs/mnist-pilot --device cuda
+python pretrain_mnist_mae.py --download --run-dir runs/mnist-mae-pretrain --device cuda
+python train.py --config configs/mnist.yaml --experiment e6_mae --run-dir runs/mnist-e6-mae --encoder-weights runs/mnist-mae-pretrain/mae_encoder.pt --device cuda
+~~~
+
+Use the separate `mnist_runner.ipynb` on Kaggle and attach `ecr4ad-mnist-source.zip`. Start with `ACTION = "train"` and `EPOCHS = 1` for timing before fixing the detector training budget. The YAML provides an initial budget of 20 epochs and physical batch size 32 in FP32. Run `ACTION = "pretrain_mae"` once to produce the MAE encoder. In a fresh detector session, attach that output and set `MAE_WEIGHTS` to its `mae_encoder.pt`. Select `ACTION = "train_and_test"` for final training and evaluation, or `ACTION = "evaluate"` and then `ACTION = "visualize"` to use an existing checkpoint. Use a fresh run directory or a fresh Kaggle session when moving from a pilot to a final run.
+
+MNIST saves validation AUROC by epoch, per-digit score plots and scores, outcome heatmaps, and the normal scores behind its calibrated threshold. The Kaggle output folder is `/kaggle/working/mnist_runs`.
+
+## Add a dataset
+
+Register an adapter in `ecr4ad/data.py`. A dataset exposes stable sample IDs, binary labels, optional diagnostic groups, and `(tensor, label, index)` items. The split names used by the engine are `train`, `validation`, and `test`. An adapter can define a separate normal-only calibration split, as MNIST does. BMAD calibrates on the normal members of mixed validation.
 
 Backbones provide a preprocessing specification, feature width, prefix count, patch-grid shape, selected block tokens, and one global embedding. DINOv2 can be reused with RGB-converted digit images. Add other encoders in `ecr4ad/backbones.py`.
 

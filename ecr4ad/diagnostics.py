@@ -33,7 +33,7 @@ def plot_scores(scores, threshold, groups, output):
         ax.boxplot([scores.values[groups == level] for level in levels])
         ax.set_xticks(np.arange(1, len(levels) + 1), levels)
         ax.axhline(threshold, color="black", linestyle="--")
-        ax.set(xlabel="Group", ylabel="Anomaly score")
+        ax.set(xlabel="Digit", ylabel="Anomaly score")
     fig.savefig(output, dpi=150)
     plt.close(fig)
 

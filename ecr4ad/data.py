@@ -5,6 +5,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from .bmad import BmadTiles, prepare_bmad
+from .mnist import MnistDigits, prepare_mnist
 
 
 @dataclass(frozen=True)
@@ -14,7 +15,10 @@ class DatasetSource:
     calibration_split: str | None = None
 
 
-DATASETS = {"bmad": DatasetSource(prepare_bmad, BmadTiles)}
+DATASETS = {
+    "bmad": DatasetSource(prepare_bmad, BmadTiles),
+    "mnist": DatasetSource(prepare_mnist, MnistDigits, calibration_split="calibration"),
+}
 
 
 def dataset_source(config):

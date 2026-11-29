@@ -109,9 +109,11 @@ experiments:
       attention: linear
   e5_early:
     model:
+      backbone: conch_v1
       target_layers: [1, 2, 3, 4]
   e5_strided:
     model:
+      backbone: conch_v1
       target_layers: [3, 6, 9, 12]
   e6_conch:
     model:

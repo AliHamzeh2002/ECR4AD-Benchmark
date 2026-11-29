@@ -6,9 +6,12 @@ from pathlib import Path
 
 import timm
 from timm.data import resolve_model_data_config
+from timm.models.vision_transformer import VisionTransformer
 import torch
 from torch import nn
 from torchvision import transforms
+
+from .runtime import load_checkpoint
 
 
 @dataclass(frozen=True)
@@ -72,6 +75,11 @@ class ConchEncoder(VisionEncoder):
         return self.pool_norm(self.attention_pool(tokens)[:, 0]) @ self.projection
 
 
+class ClipEncoder(VisionEncoder):
+    def condition(self, tokens):
+        return self.trunk.forward_head(tokens)
+
+
 def dinov2(config, pretrained):
     model = timm.create_model(
         "vit_small_patch14_reg4_dinov2.lvd142m", img_size=config.image_size, num_classes=0, pretrained=pretrained,
@@ -120,7 +128,40 @@ def conch_v1(config, pretrained):
     return ConchEncoder(visual, spec)
 
 
-BACKBONES = {"dinov2_small_reg": dinov2, "conch_v1": conch_v1}
+def clip_vit_b16(config, pretrained):
+    model = timm.create_model(
+        "vit_base_patch16_clip_quickgelu_224.openai", img_size=config.image_size, pretrained=pretrained,
+        pretrained_cfg_overlay={"file": config.weights} if pretrained and config.weights else None,
+    )
+    data = resolve_model_data_config(model)
+    spec = ImageSpec((config.image_size,) * 2, "RGB", data["mean"], data["std"], data["interpolation"])
+    return ClipEncoder(model, spec, model.head.out_features)
+
+
+def mnist_mae_encoder(image_size=28):
+    if image_size != 28:
+        raise ValueError("The MNIST MAE encoder uses 28×28 input images.")
+    trunk = VisionTransformer(img_size=image_size, patch_size=4, in_chans=1, embed_dim=192,
+                              depth=8, num_heads=3, num_classes=0)
+    spec = ImageSpec((image_size,) * 2, "L", (0.0,), (1.0,))
+    return VisionEncoder(trunk, spec, trunk.embed_dim)
+
+
+def mnist_mae(config, pretrained):
+    encoder = mnist_mae_encoder(config.image_size)
+    if pretrained:
+        if not config.weights:
+            raise ValueError("Set --encoder-weights to a checkpoint from pretrain_mnist_mae.py.")
+        saved = load_checkpoint(config.weights)
+        if saved.get("backbone") != "mnist_mae" or not saved.get("training_fingerprint"):
+            raise ValueError("Expected a pretrained MNIST MAE encoder checkpoint.")
+        encoder.load_state_dict(saved["encoder"], strict=True)
+        encoder.training_fingerprint = saved["training_fingerprint"]
+    return encoder
+
+
+BACKBONES = {"dinov2_small_reg": dinov2, "conch_v1": conch_v1,
+             "clip_vit_b16": clip_vit_b16, "mnist_mae": mnist_mae}
 
 
 def make_encoder(config, pretrained):
