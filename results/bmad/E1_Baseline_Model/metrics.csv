@@ -1,0 +1,2 @@
+model,auroc_pct,ap_pct,f1_max_pct,tpr_pct,fpr_pct,trainable_parameters_m,total_parameters_m,gflops_per_image,gmac_equivalents_per_image,inference_images_per_second,threshold,checkpoint_epoch
+DINOv2_Small_Dinomaly_baseline,69.53,61.06,73.37,4.63,3.89,15.38,37.01,21.70,10.85,137.51,0.10,16

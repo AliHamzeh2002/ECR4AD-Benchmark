@@ -32,7 +32,7 @@ Choose a name from `configs/bmad.yaml` with `--experiment`. The file defines com
 | --- | --- |
 | E1 baseline | `e1_baseline` |
 | E4 regularizers (CONCH) | `e6_conch` (control), `e4_dropout`, `e4_jitter`, `e4_linear` |
-| E5 depth | `e5_early`, `e5_strided`, `ecr4ad` |
+| E5 depth (CONCH) | `e5_early`, `e5_strided`, `e6_conch` |
 | E6 encoders | `ecr4ad`, `e6_conch` |
 
 ### E2 components
@@ -40,13 +40,12 @@ Choose a name from `configs/bmad.yaml` with `--experiment`. The file defines com
 | Configuration | DINOv2-S with Registers | CONCH v1 |
 | --- | --- | --- |
 | Dinomaly baseline, layers 3–10 | `e1_baseline` | `e2_conch_baseline` |
-| Dinomaly control, layers 5–8 | `e2_dinomaly_4_layers` | `e2_conch_dinomaly_4_layers` |
 | Remove regularizers, layers 3–10 | `e2_no_regularizers` | `e2_conch_no_regularizers` |
 | Deep targets, layers 9–12 | `e2_deep_no_film` | `e2_conch_deep_no_film` |
 | Frozen FiLM at the bottleneck | `e2_film_bottleneck` | `e2_conch_film_bottleneck` |
 | Full ECR4AD with frozen FiLM at both locations | `ecr4ad` | `e6_conch` |
 
-Both Dinomaly configurations use linear attention, grouped reconstruction, 0.2 bottleneck dropout, and no FiLM. The eight-layer baseline has eight decoder blocks and two reconstruction groups of four. Moving to layers 9–12 in E2 changes both the target set and the number of decoder blocks. E5 keeps the decoder depth fixed across its three layer sets.
+Both backbones use linear attention, grouped reconstruction, 0.2 bottleneck dropout, and no FiLM in the Dinomaly baseline. The eight-layer baseline has eight decoder blocks and two reconstruction groups of four. Moving to layers 9–12 in E2 changes both the target set and the number of decoder blocks. E5 keeps the decoder depth fixed across its three layer sets.
 
 ### E3 FiLM placement with CONCH
 
@@ -56,7 +55,9 @@ Both Dinomaly configurations use linear attention, grouped reconstruction, 0.2 b
 | Decoder only | `e3_frozen_decoder` | `e3_trainable_decoder` |
 | Both | `e6_conch` | `e3_trainable_both` |
 
-Run each shared configuration once and reuse its results. Use `e2_conch_film_bottleneck` in E2 and E3, and `e6_conch` in E2, E3, E4, and E6. Use a fresh run directory for the eight-layer E1 or any E3 or E4 configuration previously run with DINOv2.
+Run each shared configuration once and reuse its results. Use `e2_conch_film_bottleneck` in E2 and E3, and `e6_conch` in E2–E6. Use a fresh run directory for the eight-layer E1 or any E3–E5 configuration previously run with DINOv2.
+
+Training records validation AUROC and training loss for completed epochs. To regenerate both plots from a saved `history.json`, run `python visualize.py --run-dir PATH --history-only`. The command writes the figures to the run’s `plots` folder and works with histories from earlier versions.
 
 ### CONCH setup
 
@@ -73,7 +74,7 @@ The benchmark supplies the configured 224×224 input size to the official CONCH 
 
 1. Attach this source directory as a private Kaggle Dataset. Select **GPU T4 ×2** and enable Internet for package installation and first-use model and data downloads. Open `kaggle_runner.ipynb`. It finds a single source ZIP or extracted source folder under `/kaggle/input`. Set `REPO_INPUT` to the mounted source path when multiple source packages are attached.
 2. Set `DATA_ROOT` to a mounted extracted dataset if available. For a mounted ZIP, set `BMAD_ARCHIVE` to its path and leave `DATA_ROOT` at its default session scratch path. With neither input available, the runner downloads the BMAD archive using the stable Google Drive file ID from the supplied link and extracts it once. `BMAD_DOWNLOAD_URL` can hold a fresh URL if needed. For a blocked or quota-limited download, attach the official ZIP.
-3. Set `EXPERIMENTS` to two config names and use **Save & Run All**. The default pair compares `e1_baseline` and `e2_dinomaly_4_layers`. With `ACTION = "train_and_test"`, the notebook completes both training runs before final test evaluation, saves validation and test scores, and displays metrics and plots inline. Use `ACTION = "train"` for config tuning. The runner starts one job per available GPU and also runs on one GPU. Keep both jobs within the Kaggle session budget.
+3. Set `EXPERIMENTS` to two config names and use **Save & Run All**. The default pair compares `e1_baseline` and `e2_no_regularizers`. With `ACTION = "train_and_test"`, the notebook completes both training runs before final test evaluation, saves validation and test scores, and displays metrics and plots inline. Use `ACTION = "train"` for config tuning. The runner starts one job per available GPU and also runs on one GPU. Keep both jobs within the Kaggle session budget.
 4. For any CONCH configuration, attach a Kaggle Secret named `HF_TOKEN` with CONCH access or attach your authorized CONCH v1 weight file and set `CONCH_WEIGHTS`. To use an offline DINOv2 checkpoint, attach its weight file and set `DINO_WEIGHTS`.
 5. Checkpoints, per-image scores, plots, step status, logs, and `metrics_summary.csv` are written under `/kaggle/working/runs`. Attach a prior output as an input and point `PRIOR_RUNS` to its `runs` folder to resume or run evaluation and plots. Set `ACTION` and `SPLIT` in the runner.
 

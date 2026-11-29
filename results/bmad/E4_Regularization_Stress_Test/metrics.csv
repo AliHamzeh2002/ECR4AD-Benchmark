@@ -1,0 +1,5 @@
+model,auroc_pct,ap_pct,f1_max_pct,tpr_pct,fpr_pct,trainable_parameters_m,total_parameters_m,gflops_per_image,gmac_equivalents_per_image,inference_images_per_second,threshold,checkpoint_epoch
+Conch_Full_ECR4AD,94.64,93.70,88.24,87.32,10.67,33.08,151.93,48.99,24.50,62.19,0.05,7
+Conch_Bottleneck_dropout_0_2,92.18,89.63,85.88,72.94,8.97,33.08,151.93,48.99,24.50,75.89,0.10,26
+Conch_Feature_jittering,92.62,90.43,86.35,73.54,9.17,33.08,151.93,48.99,24.50,69.78,0.09,22
+Conch_Linear_attention,94.64,93.80,88.10,86.92,11.07,33.08,151.93,50.38,25.19,59.54,0.05,7

@@ -2,6 +2,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator, PercentFormatter
 import numpy as np
 import torch
 
@@ -10,12 +11,44 @@ from .runtime import read_json
 from .scoring import Scorer, infer, score_batch, uses_fp16
 
 
-def plot_history(history, output):
-    fig, ax = plt.subplots(figsize=(6, 3.6), layout="constrained")
-    ax.plot([row["epoch"] for row in history], [row["val_auroc"] for row in history], marker="o")
-    ax.set(xlabel="Epoch", ylabel="Validation AUROC", title="Validation AUROC by epoch", ylim=(0, 1))
-    fig.savefig(output, dpi=150)
+def _plot_epoch_series(history, key, ylabel, output, checkpoint_epoch=None):
+    epochs, values = zip(*[(row["epoch"], row[key]) for row in history if key in row])
+    fig, ax = plt.subplots(figsize=(6.4, 3.6), layout="constrained")
+    ax.plot(epochs, values, color="#215a91", linewidth=1.4,
+            marker="." if len(epochs) == 1 else None, markersize=4)
+    ax.set(xlabel="Epoch", ylabel=ylabel)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=7, integer=True))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
+    ax.grid(axis="y", color="#e0e5eb", linewidth=0.7)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    if key == "val_auroc":
+        low, high = min(values), max(values)
+        padding = max(0.005, (high - low) * 0.12)
+        ax.set_ylim(max(0, low - padding), min(1, high + padding))
+        ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=1))
+        if checkpoint_epoch is not None:
+            ax.axvline(checkpoint_epoch, color="#67717b", linewidth=0.9, linestyle="--",
+                       label=f"Selected epoch {checkpoint_epoch}")
+            ax.legend(loc="best", frameon=False, fontsize=8)
+    fig.savefig(output, dpi=180)
     plt.close(fig)
+
+
+def plot_history(history, output, checkpoint_epoch=None):
+    trained = [row for row in history if row["epoch"] > 0 and "val_auroc" in row]
+    if not trained:
+        raise ValueError("No trained epochs are available to plot.")
+    if checkpoint_epoch is None:
+        checkpoint_epoch = max(trained, key=lambda row: row["val_auroc"])["epoch"]
+    _plot_epoch_series(trained, "val_auroc", "Validation AUROC", output, checkpoint_epoch)
+
+
+def plot_training_curves(history, output, checkpoint_epoch=None):
+    output.mkdir(parents=True, exist_ok=True)
+    plot_history(history, output / "validation_auroc.png", checkpoint_epoch)
+    if any("train_loss" in row for row in history):
+        _plot_epoch_series(history, "train_loss", "Training loss", output / "training_loss.png")
 
 
 def plot_scores(scores, threshold, groups, output):
@@ -88,7 +121,7 @@ def visualize(run_dir, split, device, data_root=None):
     scores = infer(model, scorer, loader, device, fp16)
     output = run_dir / split
     output.mkdir(exist_ok=True)
-    plot_history(read_json(run_dir / "history.json"), output / "validation_auroc.png")
+    plot_training_curves(read_json(run_dir / "history.json"), output, best["epoch"])
     plot_scores(scores, best["threshold"], loader.dataset.groups, output / "score_distribution.png")
     plot_heatmaps(model, scorer, loader.dataset, scores, best["threshold"], fp16, device, output / "heatmaps.png")
     return output

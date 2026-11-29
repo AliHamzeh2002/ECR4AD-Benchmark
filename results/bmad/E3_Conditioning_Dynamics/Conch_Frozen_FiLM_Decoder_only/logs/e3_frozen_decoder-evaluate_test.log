@@ -1,0 +1,26 @@
+/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+{
+  "auroc": 0.9455506719278783,
+  "ap": 0.9362757120129815,
+  "f1_max": 0.8771248178727538,
+  "threshold": 0.039947930723428726,
+  "tpr": 0.8531187122736419,
+  "fpr": 0.10468594217347957,
+  "tn": 898,
+  "fp": 105,
+  "fn": 146,
+  "tp": 848,
+  "count": 1997,
+  "split": "test",
+  "checkpoint_epoch": 17,
+  "total_parameters": 145637376,
+  "trainable_parameters": 33075456,
+  "flops_per_image": 48981553152,
+  "mac_equivalents_per_image": 24490776576,
+  "inference_images_per_second": 54.086147939810786,
+  "profile_batch_size": 32,
+  "profile_precision": "fp32",
+  "profile_device": "Tesla T4",
+  "torch_version": "2.11.0+cu130"
+}

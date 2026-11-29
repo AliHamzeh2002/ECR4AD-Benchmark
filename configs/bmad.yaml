@@ -39,13 +39,6 @@ experiments:
       reconstruction: grouped
       bottleneck_dropout: 0.2
       film_placement: none
-  e2_dinomaly_4_layers:
-    model: &e2_dinomaly_4_layers_model
-      target_layers: [5, 6, 7, 8]
-      attention: linear
-      reconstruction: grouped
-      bottleneck_dropout: 0.2
-      film_placement: none
   e2_no_regularizers:
     model: &e2_no_regularizers_model
       target_layers: [3, 4, 5, 6, 7, 8, 9, 10]
@@ -60,10 +53,6 @@ experiments:
   e2_conch_baseline:
     model:
       <<: *e1_baseline_model
-      backbone: conch_v1
-  e2_conch_dinomaly_4_layers:
-    model:
-      <<: *e2_dinomaly_4_layers_model
       backbone: conch_v1
   e2_conch_no_regularizers:
     model:

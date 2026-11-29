@@ -152,6 +152,7 @@ def train(config, experiment, run_dir, device, resume=False):
         if fp16 and last["scaler"]:
             scaler.load_state_dict(last["scaler"])
         start_epoch, steps, history, best_auc = last["epoch"] + 1, last["steps"], last["history"], last["best_auc"]
+        history = [row for row in history if row["epoch"] > 0]
 
     split_info = (f"{len(training_set)} training normals | "
                   f"{validation_set.labels.count(0)} normal / {validation_set.labels.count(1)} abnormal validation")

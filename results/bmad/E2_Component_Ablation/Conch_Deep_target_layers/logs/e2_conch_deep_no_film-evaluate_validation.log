@@ -1,0 +1,17 @@
+/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+{
+  "auroc": 0.898728722258134,
+  "ap": 0.8894879023887852,
+  "f1_max": 0.8425531914893616,
+  "threshold": 0.03056311048567295,
+  "tpr": 0.6218487394957983,
+  "fpr": 0.05128205128205128,
+  "tn": 111,
+  "fp": 6,
+  "fn": 45,
+  "tp": 74,
+  "count": 236,
+  "split": "validation",
+  "checkpoint_epoch": 4
+}

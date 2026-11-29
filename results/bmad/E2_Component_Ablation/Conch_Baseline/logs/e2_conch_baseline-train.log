@@ -1,0 +1,404 @@
+/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+e2_conch_baseline on cuda:0 | 5088 training normals | 117 normal / 119 abnormal validation | fp32
+Epoch 1/100
+  Batch 100/159 | loss 0.2413
+  Batch 159/159 | loss 0.1950
+  Validation AUROC 0.8038 | training 214.3s
+Epoch 2/100
+  Batch 100/159 | loss 0.0988
+  Batch 159/159 | loss 0.0958
+  Validation AUROC 0.7914 | training 219.5s
+Epoch 3/100
+  Batch 100/159 | loss 0.0853
+  Batch 159/159 | loss 0.0842
+  Validation AUROC 0.7503 | training 220.1s
+Epoch 4/100
+  Batch 100/159 | loss 0.0840
+  Batch 159/159 | loss 0.0825
+  Validation AUROC 0.7697 | training 220.5s
+Epoch 5/100
+  Batch 100/159 | loss 0.0778
+  Batch 159/159 | loss 0.0770
+  Validation AUROC 0.7123 | training 221.2s
+Epoch 6/100
+  Batch 100/159 | loss 0.0767
+  Batch 159/159 | loss 0.0777
+  Validation AUROC 0.7612 | training 221.4s
+Epoch 7/100
+  Batch 100/159 | loss 0.0799
+  Batch 159/159 | loss 0.0779
+  Validation AUROC 0.7878 | training 221.1s
+Epoch 8/100
+  Batch 100/159 | loss 0.0730
+  Batch 159/159 | loss 0.0733
+  Validation AUROC 0.7719 | training 220.5s
+Epoch 9/100
+  Batch 100/159 | loss 0.0718
+  Batch 159/159 | loss 0.0727
+  Validation AUROC 0.7716 | training 220.5s
+Epoch 10/100
+  Batch 100/159 | loss 0.0762
+  Batch 159/159 | loss 0.0763
+  Validation AUROC 0.7759 | training 220.9s
+Epoch 11/100
+  Batch 100/159 | loss 0.0725
+  Batch 159/159 | loss 0.0732
+  Validation AUROC 0.7847 | training 221.2s
+Epoch 12/100
+  Batch 100/159 | loss 0.0735
+  Batch 159/159 | loss 0.0723
+  Validation AUROC 0.7756 | training 221.1s
+Epoch 13/100
+  Batch 100/159 | loss 0.0728
+  Batch 159/159 | loss 0.0723
+  Validation AUROC 0.7718 | training 221.2s
+Epoch 14/100
+  Batch 100/159 | loss 0.0734
+  Batch 159/159 | loss 0.0729
+  Validation AUROC 0.7743 | training 219.9s
+Epoch 15/100
+  Batch 100/159 | loss 0.0709
+  Batch 159/159 | loss 0.0719
+  Validation AUROC 0.7980 | training 220.6s
+Epoch 16/100
+  Batch 100/159 | loss 0.0729
+  Batch 159/159 | loss 0.0719
+  Validation AUROC 0.7126 | training 220.9s
+Epoch 17/100
+  Batch 100/159 | loss 0.0697
+  Batch 159/159 | loss 0.0700
+  Validation AUROC 0.7965 | training 220.4s
+Epoch 18/100
+  Batch 100/159 | loss 0.0712
+  Batch 159/159 | loss 0.0825
+  Validation AUROC 0.7858 | training 220.8s
+Epoch 19/100
+  Batch 100/159 | loss 0.0763
+  Batch 159/159 | loss 0.0750
+  Validation AUROC 0.7838 | training 220.3s
+Epoch 20/100
+  Batch 100/159 | loss 0.0743
+  Batch 159/159 | loss 0.0754
+  Validation AUROC 0.7593 | training 220.8s
+Epoch 21/100
+  Batch 100/159 | loss 0.0728
+  Batch 159/159 | loss 0.0719
+  Validation AUROC 0.7992 | training 221.0s
+Epoch 22/100
+  Batch 100/159 | loss 0.0713
+  Batch 159/159 | loss 0.0712
+  Validation AUROC 0.7799 | training 220.3s
+Epoch 23/100
+  Batch 100/159 | loss 0.0683
+  Batch 159/159 | loss 0.0678
+  Validation AUROC 0.8067 | training 220.6s
+Epoch 24/100
+  Batch 100/159 | loss 0.0668
+  Batch 159/159 | loss 0.0664
+  Validation AUROC 0.7969 | training 219.5s
+Epoch 25/100
+  Batch 100/159 | loss 0.0658
+  Batch 159/159 | loss 0.0660
+  Validation AUROC 0.7881 | training 220.5s
+Epoch 26/100
+  Batch 100/159 | loss 0.0658
+  Batch 159/159 | loss 0.0653
+  Validation AUROC 0.8038 | training 220.7s
+Epoch 27/100
+  Batch 100/159 | loss 0.0644
+  Batch 159/159 | loss 0.0642
+  Validation AUROC 0.7964 | training 220.9s
+Epoch 28/100
+  Batch 100/159 | loss 0.0633
+  Batch 159/159 | loss 0.0632
+  Validation AUROC 0.7975 | training 221.3s
+Epoch 29/100
+  Batch 100/159 | loss 0.0627
+  Batch 159/159 | loss 0.0626
+  Validation AUROC 0.7921 | training 220.8s
+Epoch 30/100
+  Batch 100/159 | loss 0.0621
+  Batch 159/159 | loss 0.0620
+  Validation AUROC 0.7942 | training 221.2s
+Epoch 31/100
+  Batch 100/159 | loss 0.0617
+  Batch 159/159 | loss 0.0617
+  Validation AUROC 0.7874 | training 220.7s
+Epoch 32/100
+  Batch 100/159 | loss 0.0612
+  Batch 159/159 | loss 0.0612
+  Validation AUROC 0.7892 | training 220.4s
+Epoch 33/100
+  Batch 100/159 | loss 0.0609
+  Batch 159/159 | loss 0.0609
+  Validation AUROC 0.7914 | training 220.1s
+Epoch 34/100
+  Batch 100/159 | loss 0.0606
+  Batch 159/159 | loss 0.0606
+  Validation AUROC 0.7877 | training 220.8s
+Epoch 35/100
+  Batch 100/159 | loss 0.0603
+  Batch 159/159 | loss 0.0603
+  Validation AUROC 0.7941 | training 220.0s
+Epoch 36/100
+  Batch 100/159 | loss 0.0600
+  Batch 159/159 | loss 0.0601
+  Validation AUROC 0.7859 | training 221.0s
+Epoch 37/100
+  Batch 100/159 | loss 0.0598
+  Batch 159/159 | loss 0.0598
+  Validation AUROC 0.7868 | training 221.1s
+Epoch 38/100
+  Batch 100/159 | loss 0.0597
+  Batch 159/159 | loss 0.0596
+  Validation AUROC 0.7861 | training 221.0s
+Epoch 39/100
+  Batch 100/159 | loss 0.0594
+  Batch 159/159 | loss 0.0594
+  Validation AUROC 0.7800 | training 220.6s
+Epoch 40/100
+  Batch 100/159 | loss 0.0592
+  Batch 159/159 | loss 0.0592
+  Validation AUROC 0.7890 | training 220.8s
+Epoch 41/100
+  Batch 100/159 | loss 0.0590
+  Batch 159/159 | loss 0.0590
+  Validation AUROC 0.7804 | training 221.0s
+Epoch 42/100
+  Batch 100/159 | loss 0.0588
+  Batch 159/159 | loss 0.0588
+  Validation AUROC 0.7847 | training 221.2s
+Epoch 43/100
+  Batch 100/159 | loss 0.0586
+  Batch 159/159 | loss 0.0586
+  Validation AUROC 0.7919 | training 221.0s
+Epoch 44/100
+  Batch 100/159 | loss 0.0585
+  Batch 159/159 | loss 0.0585
+  Validation AUROC 0.7945 | training 221.1s
+Epoch 45/100
+  Batch 100/159 | loss 0.0584
+  Batch 159/159 | loss 0.0583
+  Validation AUROC 0.7870 | training 221.2s
+Epoch 46/100
+  Batch 100/159 | loss 0.0582
+  Batch 159/159 | loss 0.0582
+  Validation AUROC 0.7870 | training 221.3s
+Epoch 47/100
+  Batch 100/159 | loss 0.0580
+  Batch 159/159 | loss 0.0580
+  Validation AUROC 0.7923 | training 221.1s
+Epoch 48/100
+  Batch 100/159 | loss 0.0579
+  Batch 159/159 | loss 0.0579
+  Validation AUROC 0.7863 | training 220.8s
+Epoch 49/100
+  Batch 100/159 | loss 0.0577
+  Batch 159/159 | loss 0.0577
+  Validation AUROC 0.7842 | training 221.1s
+Epoch 50/100
+  Batch 100/159 | loss 0.0575
+  Batch 159/159 | loss 0.0576
+  Validation AUROC 0.7876 | training 221.0s
+Epoch 51/100
+  Batch 100/159 | loss 0.0575
+  Batch 159/159 | loss 0.0574
+  Validation AUROC 0.7814 | training 221.4s
+Epoch 52/100
+  Batch 100/159 | loss 0.0573
+  Batch 159/159 | loss 0.0573
+  Validation AUROC 0.7771 | training 221.3s
+Epoch 53/100
+  Batch 100/159 | loss 0.0572
+  Batch 159/159 | loss 0.0572
+  Validation AUROC 0.7819 | training 220.7s
+Epoch 54/100
+  Batch 100/159 | loss 0.0571
+  Batch 159/159 | loss 0.0571
+  Validation AUROC 0.7778 | training 220.7s
+Epoch 55/100
+  Batch 100/159 | loss 0.0570
+  Batch 159/159 | loss 0.0570
+  Validation AUROC 0.7877 | training 221.3s
+Epoch 56/100
+  Batch 100/159 | loss 0.0569
+  Batch 159/159 | loss 0.0569
+  Validation AUROC 0.7773 | training 220.3s
+Epoch 57/100
+  Batch 100/159 | loss 0.0567
+  Batch 159/159 | loss 0.0567
+  Validation AUROC 0.7790 | training 221.1s
+Epoch 58/100
+  Batch 100/159 | loss 0.0566
+  Batch 159/159 | loss 0.0566
+  Validation AUROC 0.7791 | training 220.5s
+Epoch 59/100
+  Batch 100/159 | loss 0.0565
+  Batch 159/159 | loss 0.0565
+  Validation AUROC 0.7787 | training 220.9s
+Epoch 60/100
+  Batch 100/159 | loss 0.0564
+  Batch 159/159 | loss 0.0564
+  Validation AUROC 0.7804 | training 221.1s
+Epoch 61/100
+  Batch 100/159 | loss 0.0563
+  Batch 159/159 | loss 0.0563
+  Validation AUROC 0.7819 | training 221.3s
+Epoch 62/100
+  Batch 100/159 | loss 0.0562
+  Batch 159/159 | loss 0.0562
+  Validation AUROC 0.7818 | training 221.0s
+Epoch 63/100
+  Batch 100/159 | loss 0.0562
+  Batch 159/159 | loss 0.0562
+  Validation AUROC 0.7807 | training 221.3s
+Epoch 64/100
+  Batch 100/159 | loss 0.0560
+  Batch 159/159 | loss 0.0561
+  Validation AUROC 0.7798 | training 219.9s
+Epoch 65/100
+  Batch 100/159 | loss 0.0560
+  Batch 159/159 | loss 0.0560
+  Validation AUROC 0.7799 | training 220.6s
+Epoch 66/100
+  Batch 100/159 | loss 0.0559
+  Batch 159/159 | loss 0.0559
+  Validation AUROC 0.7748 | training 221.4s
+Epoch 67/100
+  Batch 100/159 | loss 0.0557
+  Batch 159/159 | loss 0.0558
+  Validation AUROC 0.7824 | training 220.7s
+Epoch 68/100
+  Batch 100/159 | loss 0.0557
+  Batch 159/159 | loss 0.0557
+  Validation AUROC 0.7823 | training 221.3s
+Epoch 69/100
+  Batch 100/159 | loss 0.0556
+  Batch 159/159 | loss 0.0557
+  Validation AUROC 0.7804 | training 223.6s
+Epoch 70/100
+  Batch 100/159 | loss 0.0556
+  Batch 159/159 | loss 0.0556
+  Validation AUROC 0.7786 | training 223.7s
+Epoch 71/100
+  Batch 100/159 | loss 0.0555
+  Batch 159/159 | loss 0.0555
+  Validation AUROC 0.7749 | training 223.5s
+Epoch 72/100
+  Batch 100/159 | loss 0.0555
+  Batch 159/159 | loss 0.0555
+  Validation AUROC 0.7744 | training 224.1s
+Epoch 73/100
+  Batch 100/159 | loss 0.0554
+  Batch 159/159 | loss 0.0554
+  Validation AUROC 0.7775 | training 223.7s
+Epoch 74/100
+  Batch 100/159 | loss 0.0553
+  Batch 159/159 | loss 0.0553
+  Validation AUROC 0.7769 | training 223.9s
+Epoch 75/100
+  Batch 100/159 | loss 0.0553
+  Batch 159/159 | loss 0.0553
+  Validation AUROC 0.7824 | training 224.5s
+Epoch 76/100
+  Batch 100/159 | loss 0.0552
+  Batch 159/159 | loss 0.0552
+  Validation AUROC 0.7772 | training 223.5s
+Epoch 77/100
+  Batch 100/159 | loss 0.0552
+  Batch 159/159 | loss 0.0552
+  Validation AUROC 0.7757 | training 224.0s
+Epoch 78/100
+  Batch 100/159 | loss 0.0551
+  Batch 159/159 | loss 0.0551
+  Validation AUROC 0.7763 | training 223.5s
+Epoch 79/100
+  Batch 100/159 | loss 0.0551
+  Batch 159/159 | loss 0.0551
+  Validation AUROC 0.7764 | training 223.9s
+Epoch 80/100
+  Batch 100/159 | loss 0.0550
+  Batch 159/159 | loss 0.0550
+  Validation AUROC 0.7753 | training 223.1s
+Epoch 81/100
+  Batch 100/159 | loss 0.0549
+  Batch 159/159 | loss 0.0550
+  Validation AUROC 0.7806 | training 223.2s
+Epoch 82/100
+  Batch 100/159 | loss 0.0549
+  Batch 159/159 | loss 0.0549
+  Validation AUROC 0.7753 | training 223.8s
+Epoch 83/100
+  Batch 100/159 | loss 0.0549
+  Batch 159/159 | loss 0.0549
+  Validation AUROC 0.7770 | training 223.5s
+Epoch 84/100
+  Batch 100/159 | loss 0.0549
+  Batch 159/159 | loss 0.0549
+  Validation AUROC 0.7776 | training 223.6s
+Epoch 85/100
+  Batch 100/159 | loss 0.0548
+  Batch 159/159 | loss 0.0548
+  Validation AUROC 0.7768 | training 223.4s
+Epoch 86/100
+  Batch 100/159 | loss 0.0548
+  Batch 159/159 | loss 0.0548
+  Validation AUROC 0.7746 | training 223.4s
+Epoch 87/100
+  Batch 100/159 | loss 0.0548
+  Batch 159/159 | loss 0.0548
+  Validation AUROC 0.7758 | training 223.8s
+Epoch 88/100
+  Batch 100/159 | loss 0.0547
+  Batch 159/159 | loss 0.0547
+  Validation AUROC 0.7764 | training 223.5s
+Epoch 89/100
+  Batch 100/159 | loss 0.0547
+  Batch 159/159 | loss 0.0547
+  Validation AUROC 0.7759 | training 223.5s
+Epoch 90/100
+  Batch 100/159 | loss 0.0547
+  Batch 159/159 | loss 0.0547
+  Validation AUROC 0.7758 | training 223.8s
+Epoch 91/100
+  Batch 100/159 | loss 0.0547
+  Batch 159/159 | loss 0.0547
+  Validation AUROC 0.7759 | training 223.8s
+Epoch 92/100
+  Batch 100/159 | loss 0.0547
+  Batch 159/159 | loss 0.0547
+  Validation AUROC 0.7741 | training 223.8s
+Epoch 93/100
+  Batch 100/159 | loss 0.0546
+  Batch 159/159 | loss 0.0546
+  Validation AUROC 0.7766 | training 224.6s
+Epoch 94/100
+  Batch 100/159 | loss 0.0547
+  Batch 159/159 | loss 0.0546
+  Validation AUROC 0.7766 | training 223.7s
+Epoch 95/100
+  Batch 100/159 | loss 0.0546
+  Batch 159/159 | loss 0.0546
+  Validation AUROC 0.7766 | training 223.5s
+Epoch 96/100
+  Batch 100/159 | loss 0.0546
+  Batch 159/159 | loss 0.0546
+  Validation AUROC 0.7764 | training 223.4s
+Epoch 97/100
+  Batch 100/159 | loss 0.0546
+  Batch 159/159 | loss 0.0546
+  Validation AUROC 0.7767 | training 223.8s
+Epoch 98/100
+  Batch 100/159 | loss 0.0546
+  Batch 159/159 | loss 0.0546
+  Validation AUROC 0.7756 | training 223.7s
+Epoch 99/100
+  Batch 100/159 | loss 0.0546
+  Batch 159/159 | loss 0.0546
+  Validation AUROC 0.7750 | training 223.2s
+Epoch 100/100
+  Batch 100/159 | loss 0.0546
+  Batch 159/159 | loss 0.0546
+  Validation AUROC 0.7748 | training 223.6s
+Best epoch 23 | validation AUROC 0.8067 | threshold 0.068528
