@@ -51,16 +51,34 @@ def plot_training_curves(history, output, checkpoint_epoch=None):
         _plot_epoch_series(history, "train_loss", "Training loss", output / "training_loss.png")
 
 
+def _score_histogram(ax, scores, lower, upper, bins):
+    edges = np.linspace(lower, upper if upper > lower else lower + 1e-8, bins + 1)
+    for label, name in ((0, "Normal"), (1, "Abnormal")):
+        ax.hist(scores.values[scores.labels == label], bins=edges, alpha=0.55, label=name)
+    ax.set(xlabel="Anomaly score", ylabel="Images")
+
+
 def plot_scores(scores, threshold, groups, output):
-    fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
     if groups is None:
-        bins = np.linspace(float(scores.values.min()), float(scores.values.max()) + 1e-8, 26)
-        ax.hist(scores.values[scores.labels == 0], bins=bins, alpha=0.55, label="Normal")
-        ax.hist(scores.values[scores.labels == 1], bins=bins, alpha=0.55, label="Abnormal")
+        values = scores.values
+        lower, upper = float(values.min()), float(values.max())
+        main_upper = max(threshold, lower + 1.5 * (np.quantile(values, 0.995) - lower))
+        tail = values[values > main_upper]
+        if 0 < tail.size <= 0.01 * values.size and upper - lower > 4 * (main_upper - lower):
+            fig, (ax, ax_tail) = plt.subplots(1, 2, figsize=(7, 4), layout="constrained",
+                                             width_ratios=(2.4, 1))
+            _score_histogram(ax, scores, lower, main_upper, 25)
+            ax.set_title(f"Main range ({values.size - tail.size:,} images)", fontsize=10)
+            _score_histogram(ax_tail, scores, float(tail.min()), upper, 12)
+            ax_tail.set_title(f"Higher scores ({tail.size:,} images)", fontsize=10)
+            ax_tail.yaxis.set_major_locator(MaxNLocator(integer=True))
+        else:
+            fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
+            _score_histogram(ax, scores, lower, upper, 25)
         ax.axvline(threshold, color="black", linestyle="--", label="Normal validation threshold")
-        ax.set(xlabel="Anomaly score", ylabel="Images")
-        ax.legend()
+        ax.legend(fontsize="small")
     else:
+        fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
         groups = np.asarray(groups)
         levels = sorted(set(groups))
         ax.boxplot([scores.values[groups == level] for level in levels])
